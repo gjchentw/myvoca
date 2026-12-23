@@ -1,0 +1,21 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  所有產出物（proposal、design、specs、tasks）與使用者介面文案一律以正體中文撰寫，並使用台灣用語。
+  程式碼識別字、指令、檔案路徑、專有名詞與技術術語可保留原文。
+  標點符號使用全形，中英文之間以半形空白分隔。
+  本專案為輕量化開發（light-weight development）的單頁單字 App：全部建置產物只能有一個單檔 HTML，內嵌所有 JS／CSS／圖示／資料、禁止外部或相對路徑資源引用、必須能以 file:// 本機離線運作、預設零對外網路請求、採響應式設計支援桌機與行動裝置，且單檔產物會直接 commit 進 repo（須由建置流程產出，不可直接手改）。
+  完整用語對照、協作者署名限制與其他開發原則，請參閱專案根目錄的 AGENTS.md。
+
+rules:
+  tasks:
+    - 涉及前端或使用者介面實作的任務，必須載入並遵循 web-app-development skill
+    - 每項任務完成前須執行專案既有的建置與測試指令（於專案建立建置與測試流程後生效），涉及單檔 HTML 產物時須驗證無外部資源引用且可 file:// 離線正常運作（採輕量自我驗證，不強制獨立審查代理）
+
+operations:
+  apply:
+    guidance:
+      - 實作或修改前端使用者介面時，必須載入並遵循 web-app-development skill
+      - 完成任務並勾選前，須執行專案既有的建置與測試，並確認單檔 HTML 產物符合無外部引用與 file:// 離線運作規範
+      - 嚴格遵守 AGENTS.md 的協作者資訊揭露限制，禁止在 commit、PR、註解或文件中加入 Co-Authored-By 或 AI 廠商／產品署名
