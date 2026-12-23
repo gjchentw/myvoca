@@ -20,9 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify single-file build is up to date
-        run: |
-          python3 tools/build.py
-          git diff --exit-code index.html
+        run: python3 tools/build.py --check
       - run: npm test
 
   deploy:
