@@ -1,6 +1,6 @@
 # myvoca
 
-輕量化、單檔離線運作的英文單字拼字測驗 App。下載根目錄的 `index.html`，以現代瀏覽器直接本機開啟（`file://`）即可使用，不需安裝、不需架站、預設零對外網路請求。
+輕量化、單檔離線運作的英文單字拼字測驗 App。可以直接線上開啟 [GitHub Pages](https://gjchentw.github.io/myvoca/)，或下載根目錄的 `index.html` 以現代瀏覽器從本機開啟（`file://`），不需安裝、不需架站、預設零對外網路請求。
 
 ## 主要功能
 
@@ -30,6 +30,12 @@ python3 tools/build.py
 # 對建置後的 index.html 執行自動化測試
 npm test
 ```
+
+## 部署
+
+推送到 `main` 分支會觸發 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：先驗證 `index.html` 與原始碼同步並跑完所有測試，通過後僅將單檔 `index.html` 發布至 GitHub Pages（`https://gjchentw.github.io/myvoca/`）。Pull Request 只執行測試，不會部署。
+
+Workflow 會在第一次執行時透過 `configure-pages`（`enablement: true`）自動啟用 Pages，不需手動設定。若帳號或組織政策禁止自動啟用，請至 **Settings → Pages → Build and deployment → Source** 手動選擇 **GitHub Actions**。
 
 ## 資料來源與授權
 
