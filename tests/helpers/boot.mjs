@@ -12,6 +12,16 @@ export function readBuiltHtml() {
   return fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 }
 
+export function makeVoice(name, lang, opts = {}) {
+  return {
+    name,
+    lang,
+    voiceURI: opts.voiceURI || name,
+    default: Boolean(opts.default),
+    localService: opts.localService !== false,
+  };
+}
+
 function createDecompressionStreamPolyfill() {
   return class DecompressionStream {
     constructor(format) {
@@ -56,6 +66,7 @@ export async function bootApp(options = {}) {
     throwOnStorageWrite = false,
     disableDecompressionStream = false,
     confirmResult = true,
+    voices = null, // null => no speechSynthesis support; array => stubbed speechSynthesis
   } = options;
 
   let html = readBuiltHtml();
@@ -66,6 +77,14 @@ export async function bootApp(options = {}) {
   const downloads = [];
   const store = new Map(Object.entries(initialStorage));
   const consoleErrors = [];
+  const spoken = [];
+  const voiceListeners = [];
+  const speechState = {
+    cancels: 0,
+    voicesChanged() {
+      for (const fn of voiceListeners) fn();
+    },
+  };
 
   const dom = new JSDOM(html, {
     url: 'file:///myvoca/index.html',
@@ -79,6 +98,38 @@ export async function bootApp(options = {}) {
         window.DecompressionStream = createDecompressionStreamPolyfill();
       } else {
         delete window.DecompressionStream;
+      }
+
+      if (Array.isArray(voices)) {
+        window.SpeechSynthesisUtterance = class SpeechSynthesisUtterance {
+          constructor(text) {
+            this.text = text;
+            this.voice = null;
+            this.lang = '';
+            this.rate = 1;
+            this.pitch = 1;
+          }
+        };
+        window.speechSynthesis = {
+          getVoices() {
+            return voices;
+          },
+          cancel() {
+            speechState.cancels += 1;
+          },
+          speak(utterance) {
+            spoken.push({
+              text: utterance.text,
+              voice: utterance.voice ? utterance.voice.name : null,
+              lang: utterance.lang,
+              rate: utterance.rate,
+              pitch: utterance.pitch,
+            });
+          },
+          addEventListener(event, fn) {
+            if (event === 'voiceschanged') voiceListeners.push(fn);
+          },
+        };
       }
 
       window.URL.createObjectURL = (blob) => {
@@ -145,6 +196,8 @@ export async function bootApp(options = {}) {
     store,
     downloads,
     consoleErrors,
+    spoken,
+    speech: speechState,
     cleanup() {
       dom.window.close();
     },

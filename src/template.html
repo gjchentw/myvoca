@@ -420,6 +420,85 @@
       padding-top: 0.55rem;
     }
 
+    /* ---- Voice Settings Bar ---- */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--surface-subtle);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      transition: opacity 0.15s ease;
+    }
+
+    .voice-bar.is-unavailable {
+      opacity: 0.52;
+    }
+
+    .voice-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .voice-toggle input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .voice-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .voice-select {
+      max-width: 220px;
+      padding: 0.3rem 0.5rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.83rem;
+    }
+
+    .voice-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .voice-field input[type="range"] {
+      width: 78px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .voice-field output {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      min-width: 2.3rem;
+      text-align: right;
+    }
+
+    .voice-select:disabled,
+    .voice-field input[type="range"]:disabled,
+    .voice-toggle input[type="checkbox"]:disabled,
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
     kbd {
       display: inline-block;
       padding: 0.08rem 0.36rem;
@@ -444,9 +523,9 @@
 
     .quiz-row {
       display: grid;
-      grid-template-columns: 2.6rem minmax(170px, 240px) minmax(0, 1fr);
+      grid-template-columns: 2.4rem 2.2rem minmax(170px, 240px) minmax(0, 1fr);
       align-items: start;
-      gap: 0.9rem;
+      gap: 0.7rem;
       padding: 0.8rem 1.15rem;
       border-bottom: 1px solid var(--border);
       transition: background-color 0.16s ease;
@@ -471,6 +550,44 @@
       padding-top: 0.55rem;
       text-align: right;
       user-select: none;
+    }
+
+    .quiz-speak-btn {
+      width: 2.15rem;
+      height: 2.15rem;
+      margin-top: 0.12rem;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quiz-speak-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quiz-speak-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .quiz-speak-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .quiz-speak-btn svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      display: block;
     }
 
     .quiz-input-wrap {
@@ -793,13 +910,13 @@
       }
 
       .quiz-row {
-        grid-template-columns: 2rem minmax(0, 1fr);
-        gap: 0.45rem 0.65rem;
+        grid-template-columns: 1.9rem 2.15rem minmax(0, 1fr);
+        gap: 0.45rem 0.55rem;
         padding: 0.8rem 0.9rem;
       }
 
       .quiz-meaning {
-        grid-column: 2 / 3;
+        grid-column: 2 / 4;
         padding-top: 0.1rem;
         font-size: 0.9rem;
       }
@@ -814,7 +931,8 @@
         padding: 0.9rem 0.85rem 2rem;
       }
 
-      .list-switcher {
+      .list-switcher,
+      .voice-select {
         max-width: 100%;
         width: 100%;
       }
@@ -892,8 +1010,29 @@
             </div>
             <div id="quiz-stats" class="quiz-stats" aria-live="polite"></div>
           </div>
+          <div id="voice-ctl" class="voice-bar" aria-label="合成語音設定">
+            <label class="voice-toggle">
+              <input type="checkbox" id="voice-enabled" checked>
+              <span>啟用語音</span>
+            </label>
+            <label class="voice-field">
+              <span>語音</span>
+              <select id="voice-select" class="voice-select" aria-label="選擇合成語音"></select>
+            </label>
+            <label class="voice-field">
+              <span>語速</span>
+              <input type="range" id="voice-rate" min="0.5" max="2" step="0.05" value="0.9" aria-label="語速">
+              <output id="voice-rate-val" for="voice-rate">0.90</output>
+            </label>
+            <label class="voice-field">
+              <span>音調</span>
+              <input type="range" id="voice-pitch" min="0" max="2" step="0.1" value="1" aria-label="音調">
+              <output id="voice-pitch-val" for="voice-pitch">1.0</output>
+            </label>
+            <button type="button" id="voice-reset-btn" class="btn btn-sm">重設語音</button>
+          </div>
           <div class="toolbar-hint">
-            <span>離開欄位自動批改；按住 <kbd>Ctrl</kbd> 鍵於目前欄位以淺色偷看答案；按 <kbd>Enter</kbd> 跳至下一題。</span>
+            <span>離開欄位自動批改；按住 <kbd>Ctrl</kbd> 鍵於目前欄位以淺色偷看答案並發音；按 <kbd>Enter</kbd> 跳至下一題。</span>
           </div>
         </div>
 
@@ -984,7 +1123,10 @@
       const STORAGE_PREFIX = "myvoca:v1:";
       const KEY_LISTS = STORAGE_PREFIX + "lists";
       const KEY_ACTIVE = STORAGE_PREFIX + "activeId";
+      const KEY_VOICE = STORAGE_PREFIX + "voice";
       const KEY_PROBE = STORAGE_PREFIX + "__probe__";
+
+      const VOICE_DEFAULTS = { enabled: true, uri: null, rate: 0.9, pitch: 1 };
 
       /* ---- Helpers ---- */
       const $ = (id) => document.getElementById(id);
@@ -1109,6 +1251,9 @@
         showAnswers: false,
         peek: null, // { word, inputEl, savedValue, start, end }
         previewTimer: null,
+        voice: { ...VOICE_DEFAULTS },
+        speechAvailable: false,
+        speechReason: "正在偵測瀏覽器語音…",
       };
 
       /* ---- Persistence ---- */
@@ -1262,6 +1407,284 @@
         state.quizOrder = computeOrder(items, state.sortMode, null);
       }
 
+      /* ---- Pronunciation (Web Speech API) ---- */
+      let activeVoice = null;
+      let englishVoices = [];
+
+      const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
+      const langOf = (v) => (v.lang || "").replace(/_/g, "-").toLowerCase();
+      const isEnglishVoice = (v) => langOf(v).startsWith("en");
+
+      // macOS places joke/novelty voices at the very top of en-US; keep them selectable
+      // under "特效語音" but never auto-pick them.
+      const NOVELTY_VOICES = new Set([
+        "albert", "bad news", "bahh", "bells", "boing", "bruce", "bubbles", "cellos",
+        "deranged", "fred", "good news", "hysterical", "jester", "junior", "kathy",
+        "organ", "princess", "ralph", "superstar", "trinoids", "whisper", "wobble",
+        "zarvox",
+      ]);
+
+      const PREFERRED_VOICES = [
+        "samantha", "alex", "ava", "allison", "susan", "google us english",
+        "microsoft aria", "microsoft zira", "microsoft jenny",
+        "daniel", "karen", "moira", "tessa", "serena",
+      ];
+
+      const ACCENT_LABELS = {
+        "en-us": "美式", "en-gb": "英式", "en-au": "澳洲", "en-ie": "愛爾蘭",
+        "en-za": "南非", "en-in": "印度", "en-nz": "紐西蘭",
+      };
+
+      const isNoveltyVoice = (v) => NOVELTY_VOICES.has((v.name || "").trim().toLowerCase());
+
+      function preferenceRank(v) {
+        const name = (v.name || "").trim().toLowerCase();
+        const index = PREFERRED_VOICES.findIndex((p) => name === p || name.startsWith(p));
+        return index === -1 ? Infinity : index;
+      }
+
+      function autoPickVoice() {
+        const preferred = englishVoices
+          .filter((v) => preferenceRank(v) !== Infinity)
+          .sort((a, b) => preferenceRank(a) - preferenceRank(b));
+        return (
+          preferred[0] ||
+          englishVoices.find((v) => v.default && !isNoveltyVoice(v)) ||
+          englishVoices.find((v) => !isNoveltyVoice(v)) ||
+          englishVoices[0] ||
+          null
+        );
+      }
+
+      function voiceLabel(v) {
+        return v.name + "（" + (ACCENT_LABELS[langOf(v)] || v.lang) + "）";
+      }
+
+      function saveVoiceToStorage() {
+        if (!state.storageWritable) return;
+        try {
+          window.localStorage.setItem(KEY_VOICE, JSON.stringify(state.voice));
+        } catch (_err) {
+          markStorageFailed();
+        }
+      }
+
+      function loadVoiceFromStorage() {
+        try {
+          const raw = window.localStorage.getItem(KEY_VOICE);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || typeof saved !== "object") return;
+          if (typeof saved.enabled === "boolean") state.voice.enabled = saved.enabled;
+          if (typeof saved.uri === "string" || saved.uri === null) state.voice.uri = saved.uri;
+          if (Number.isFinite(saved.rate)) state.voice.rate = clamp(saved.rate, 0.5, 2);
+          if (Number.isFinite(saved.pitch)) state.voice.pitch = clamp(saved.pitch, 0, 2);
+        } catch (_err) {
+          state.voice = { ...VOICE_DEFAULTS };
+        }
+      }
+
+      function buildVoiceMenu() {
+        const select = $("voice-select");
+        const groups = [
+          [
+            "建議",
+            englishVoices
+              .filter((v) => preferenceRank(v) !== Infinity)
+              .sort((a, b) => preferenceRank(a) - preferenceRank(b)),
+          ],
+          ["其他英文語音", englishVoices.filter((v) => preferenceRank(v) === Infinity && !isNoveltyVoice(v))],
+          ["特效語音", englishVoices.filter((v) => preferenceRank(v) === Infinity && isNoveltyVoice(v))],
+        ];
+
+        select.replaceChildren(
+          ...groups
+            .filter(([, list]) => list.length > 0)
+            .map(([label, list]) => {
+              const group = document.createElement("optgroup");
+              group.label = label;
+              for (const v of list) {
+                const opt = document.createElement("option");
+                opt.value = v.voiceURI;
+                opt.textContent = voiceLabel(v);
+                group.append(opt);
+              }
+              return group;
+            })
+        );
+
+        if (activeVoice) {
+          select.value = activeVoice.voiceURI;
+        }
+      }
+
+      function syncVoiceUI() {
+        $("voice-enabled").checked = state.voice.enabled;
+        $("voice-rate").value = String(state.voice.rate);
+        $("voice-pitch").value = String(state.voice.pitch);
+        $("voice-rate-val").textContent = state.voice.rate.toFixed(2);
+        $("voice-pitch-val").textContent = state.voice.pitch.toFixed(1);
+        if (activeVoice) {
+          $("voice-select").value = activeVoice.voiceURI;
+        }
+      }
+
+      function applyVoiceControlsState() {
+        const available = state.speechAvailable;
+        const active = available && state.voice.enabled;
+        const bar = $("voice-ctl");
+        bar.classList.toggle("is-unavailable", !available);
+
+        $("voice-enabled").disabled = !available;
+        $("voice-enabled").title = available ? "開啟或關閉語音發音功能" : state.speechReason;
+
+        const subControls = [$("voice-select"), $("voice-rate"), $("voice-pitch"), $("voice-reset-btn")];
+        for (const el of subControls) {
+          el.disabled = !active;
+          el.title = !available ? state.speechReason : !state.voice.enabled ? "語音發音已關閉" : "";
+        }
+
+        const speakButtons = $("quiz-list").querySelectorAll(".quiz-speak-btn");
+        const btnTitle = !available
+          ? state.speechReason
+          : !state.voice.enabled
+            ? "語音發音已關閉"
+            : activeVoice
+              ? "朗讀發音（" + activeVoice.name + "）"
+              : "朗讀發音";
+        for (const btn of speakButtons) {
+          btn.disabled = !active;
+          btn.title = btnTitle;
+        }
+      }
+
+      function refreshVoices() {
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined") {
+          state.speechAvailable = false;
+          state.speechReason = "此瀏覽器不支援語音合成";
+          activeVoice = null;
+          englishVoices = [];
+          buildVoiceMenu();
+          applyVoiceControlsState();
+          return;
+        }
+
+        const all = window.speechSynthesis.getVoices() || [];
+        englishVoices = all.filter(isEnglishVoice);
+        if (englishVoices.length === 0) {
+          state.speechAvailable = false;
+          state.speechReason = "找不到英文語音";
+          activeVoice = null;
+          buildVoiceMenu();
+          applyVoiceControlsState();
+          return;
+        }
+
+        // Never clobber an explicit user selection when voiceschanged fires repeatedly
+        const chosen = state.voice.uri && englishVoices.find((v) => v.voiceURI === state.voice.uri);
+        if (chosen) {
+          activeVoice = chosen;
+        } else if (!activeVoice || !englishVoices.includes(activeVoice)) {
+          activeVoice = autoPickVoice();
+        }
+
+        state.speechAvailable = true;
+        state.speechReason = activeVoice ? "合成語音（" + activeVoice.name + "）" : "使用瀏覽器預設語音";
+        buildVoiceMenu();
+        syncVoiceUI();
+        applyVoiceControlsState();
+      }
+
+      function speakWord(word) {
+        if (!word || !state.speechAvailable || !state.voice.enabled) return;
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance === "undefined") return;
+        const utterance = new window.SpeechSynthesisUtterance(word);
+        if (activeVoice) utterance.voice = activeVoice;
+        utterance.lang = activeVoice ? activeVoice.lang : "en-US";
+        utterance.rate = state.voice.rate;
+        utterance.pitch = state.voice.pitch;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function previewVoice() {
+        const sample = state.quizOrder[0] || "hello";
+        speakWord(sample);
+      }
+
+      function setVoiceRange(field, raw, lo, hi) {
+        const num = Number(raw);
+        if (!Number.isFinite(num)) return;
+        state.voice[field] = clamp(num, lo, hi);
+        syncVoiceUI();
+        saveVoiceToStorage();
+      }
+
+      function initSpeech() {
+        loadVoiceFromStorage();
+        syncVoiceUI();
+
+        $("voice-enabled").addEventListener("change", (e) => {
+          state.voice.enabled = Boolean(e.target.checked);
+          saveVoiceToStorage();
+          if (!state.voice.enabled && "speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+          applyVoiceControlsState();
+        });
+
+        $("voice-select").addEventListener("change", (e) => {
+          const picked = englishVoices.find((v) => v.voiceURI === e.target.value);
+          if (!picked) return;
+          activeVoice = picked;
+          state.voice.uri = picked.voiceURI;
+          saveVoiceToStorage();
+          applyVoiceControlsState();
+          previewVoice();
+        });
+
+        $("voice-rate").addEventListener("input", (e) => setVoiceRange("rate", e.target.value, 0.5, 2));
+        $("voice-pitch").addEventListener("input", (e) => setVoiceRange("pitch", e.target.value, 0, 2));
+        $("voice-rate").addEventListener("change", previewVoice);
+        $("voice-pitch").addEventListener("change", previewVoice);
+
+        $("voice-reset-btn").addEventListener("click", () => {
+          state.voice = { ...VOICE_DEFAULTS, enabled: state.voice.enabled };
+          activeVoice = autoPickVoice();
+          syncVoiceUI();
+          buildVoiceMenu();
+          saveVoiceToStorage();
+          applyVoiceControlsState();
+          previewVoice();
+        });
+
+        refreshVoices();
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+        }
+      }
+
+      function createSpeakerIconSvg() {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+
+        const poly = document.createElementNS(ns, "polygon");
+        poly.setAttribute("points", "11 5 6 9 2 9 2 15 6 15 11 19 11 5");
+        const p1 = document.createElementNS(ns, "path");
+        p1.setAttribute("d", "M15.54 8.46a5 5 0 0 1 0 7.07");
+        const p2 = document.createElementNS(ns, "path");
+        p2.setAttribute("d", "M19.07 4.93a10 10 0 0 1 0 14.14");
+        svg.append(poly, p1, p2);
+        return svg;
+      }
+
       /* ---- Ctrl Peek State Machine ---- */
       function endCtrlPeek() {
         if (!state.peek) return;
@@ -1293,6 +1716,7 @@
         inputEl.readOnly = true;
         inputEl.value = word;
         inputEl.classList.add("is-peeking");
+        speakWord(word);
       }
 
       /* ---- Quiz Grading (Zero-Distraction, No List Re-render) ---- */
@@ -1430,6 +1854,13 @@
           numEl.className = "quiz-num";
           numEl.textContent = String(index + 1) + ".";
 
+          const speakBtn = document.createElement("button");
+          speakBtn.type = "button";
+          speakBtn.className = "quiz-speak-btn";
+          speakBtn.dataset.word = word;
+          speakBtn.setAttribute("aria-label", "朗讀第 " + (index + 1) + " 題發音");
+          speakBtn.append(createSpeakerIconSvg());
+
           const inputWrap = document.createElement("div");
           inputWrap.className = "quiz-input-wrap";
 
@@ -1444,6 +1875,16 @@
           input.setAttribute("autocorrect", "off");
           input.spellcheck = false;
           input.setAttribute("aria-label", "第 " + (index + 1) + " 題拼字輸入");
+
+          speakBtn.addEventListener("mousedown", (e) => {
+            if (document.activeElement === input) {
+              e.preventDefault();
+            }
+          });
+
+          speakBtn.addEventListener("click", () => {
+            speakWord(word);
+          });
 
           input.addEventListener("input", () => {
             if (state.peek && state.peek.inputEl === input) return;
@@ -1479,11 +1920,12 @@
           meaningEl.className = "quiz-meaning";
           meaningEl.textContent = item.meaning;
 
-          li.append(numEl, inputWrap, meaningEl);
+          li.append(numEl, speakBtn, inputWrap, meaningEl);
           return li;
         });
 
         listEl.replaceChildren(...rows);
+        applyVoiceControlsState();
         updateQuizStats();
       }
 
@@ -1987,6 +2429,7 @@
           state.dict = dict;
           loadFromStorage();
           bindEvents();
+          initSpeech();
           syncQuizForActiveList(true);
           openEditorFor(null);
           $("boot-loading").hidden = true;
